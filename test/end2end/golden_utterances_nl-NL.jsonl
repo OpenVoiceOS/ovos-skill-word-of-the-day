@@ -11,4 +11,4 @@
 {"skill_id": "ovos-skill-word-of-the-day.openvoiceos", "utterance": "hoe wordt dat woord gespeld", "lang": "nl-NL", "intent_label": "spell_wod", "needs_manual": true, "machine_generated": true}
 {"skill_id": "ovos-skill-word-of-the-day.openvoiceos", "utterance": "kun je dat woord voor me spellen", "lang": "nl-NL", "intent_label": "spell_wod", "needs_manual": true, "machine_generated": true, "rewritten_from": "spel dat"}
 {"skill_id": "ovos-skill-word-of-the-day.openvoiceos", "utterance": "spel het letter voor letter", "lang": "nl-NL", "intent_label": "spell_wod", "needs_manual": true, "machine_generated": true, "rewritten_from": "spel het"}
-{"skill_id": "ovos-skill-word-of-the-day.openvoiceos", "utterance": "welk woord kwam er op de twaalfde", "lang": "nl-NL", "intent_label": "word_of_the_day", "needs_manual": true, "machine_generated": true, "rewritten_from": "wat was het woord van de dag op 12"}
+{"skill_id": "ovos-skill-word-of-the-day.openvoiceos", "utterance": "welk woord kwam er op de twaalfde", "lang": "nl-NL", "intent_label": "past_word", "needs_manual": true, "machine_generated": true, "rewritten_from": "wat was het woord van de dag op 12"}

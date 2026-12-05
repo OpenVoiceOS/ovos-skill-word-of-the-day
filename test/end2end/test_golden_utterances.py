@@ -152,23 +152,29 @@ def _row_id(row):
     return f"{row['lang']}:{row['utterance']}"
 
 
-def _xfail_known_miss(row):
+def _check_known_miss(row, routed_right):
+    """A listed row stays out of TALLY: it xfails while it misses and fails
+    once it routes right, so the list cannot go stale."""
     reason = _KNOWN_MISSES.get((row["lang"], row["utterance"]))
-    if reason:
-        pytest.xfail(reason)
+    if reason is None:
+        return
+    if routed_right:
+        pytest.fail(f"routes right now: remove it from _KNOWN_MISSES ({reason})")
+    pytest.xfail(reason)
 
 
 @pytest.mark.parametrize("row", GOLDEN, ids=_row_id)
 def test_golden_row_routes_to_its_intent(engine_for, row):
-    _xfail_known_miss(row)
     fired = _routed(engine_for(row["lang"]), row)
+    wanted = f"{SKILL_ID}:{row['intent_label']}"
+    _check_known_miss(row, any(t.removesuffix(".intent") == wanted for t in fired))
     TALLY.assert_routed(row["utterance"], f"{SKILL_ID}:{row['intent_label']}", fired)
 
 
 @pytest.mark.parametrize("row", NEGATIVE, ids=_row_id)
 def test_negative_row_reaches_no_intent_of_the_skill(engine_for, row):
-    _xfail_known_miss(row)
     fired = _routed(engine_for(row["lang"]), row)
+    _check_known_miss(row, not any(t.startswith(f"{SKILL_ID}:") for t in fired))
     TALLY.assert_not_routed(row["utterance"],
                             [t for t in fired if t.startswith(f"{SKILL_ID}:")], fired)
 
