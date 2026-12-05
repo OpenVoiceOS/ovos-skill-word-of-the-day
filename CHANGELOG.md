@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.0a3](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.8.0a3) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.8.0a2...0.8.0a3)
+
+**Merged pull requests:**
+
+- test: record the spell\_wod misses of \#89 as expected failures [\#90](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/90) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.0a2](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.8.0a2) (2026-10-28)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.8.0a1...0.8.0a2)
