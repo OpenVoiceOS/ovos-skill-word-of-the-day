@@ -1,6 +1,6 @@
 """date_in reads the day of a past-word request, in several locales.
 
-Expected dates come from ovos_date_parser.extract_datetime 0.45.2a2 with the same anchor.
+Expected dates come from the calendar: a past-word request names a day before the anchor.
 """
 import datetime
 import importlib.util
@@ -14,6 +14,9 @@ wod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(wod)
 
 ANCHOR = datetime.datetime(2026, 12, 14, 10, 0)
+NO_PAST = pytest.mark.xfail(
+    strict=True,
+    reason="extract_timespan has no past orientation: TigreGotico/chronologia#1888")
 
 
 @pytest.mark.parametrize("text,lang,expected", [
@@ -23,8 +26,8 @@ ANCHOR = datetime.datetime(2026, 12, 14, 10, 0)
     ("ieri", "it-IT", (2026, 12, 13)),
     ("ayer", "es-ES", (2026, 12, 13)),
     ("hier", "fr-FR", (2026, 12, 13)),
-    ("on the 12th", "en-US", (2027, 1, 12)),
-    ("december 3rd", "en-US", (2027, 12, 3)),
+    pytest.param("on the 12th", "en-US", (2026, 12, 12), marks=NO_PAST),
+    pytest.param("december 3rd", "en-US", (2026, 12, 3), marks=NO_PAST),
 ])
 def test_date_in(text, lang, expected):
     assert wod.date_in(text, lang, ANCHOR) == datetime.date(*expected)
