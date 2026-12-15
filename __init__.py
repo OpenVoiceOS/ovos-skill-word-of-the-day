@@ -5,7 +5,7 @@ import requests
 from typing import Optional, Union
 from bs4 import BeautifulSoup
 from ovos_bus_client.session import SessionManager
-from chronologia import extract_timespan
+from ovos_date_parser import extract_datetime
 from ovos_workshop.decorators import intent_handler
 from ovos_workshop.skills.auto_translatable import OVOSSkill
 from ovos_utils.log import LOG
@@ -15,15 +15,6 @@ from ovos_utils.time import now_local
 # (today's word or a recalled past word), so a follow-up "spell that" can
 # spell it out without repeating it.
 PREV_WOD_WORD_CONTEXT = "prev_wod_word"
-
-
-def date_in(text: str, lang: str, anchor: datetime.datetime) -> datetime.date:
-    """The day ``text`` names, from ``anchor``; ValueError when it names none."""
-    found = extract_timespan(text, lang, anchor)
-    if found is None:
-        raise ValueError(f"no date in {text!r}")
-    start = found.span.start
-    return datetime.date(start.year, start.month, start.day)
 
 
 REQUEST_TIMEOUT = 20
@@ -302,7 +293,7 @@ class WordOfTheDaySkill(OVOSSkill):
         date_slot = message.data.get("date")
         utt = date_slot or message.data.get("utterance") or ""
         try:
-            date = date_in(utt, self.lang, now_local())
+            date = extract_datetime(utt, lang=self.lang)[0].date()
         except Exception:
             LOG.exception(f"failed to extract date in {self.lang} from {utt}")
             if date_slot:
