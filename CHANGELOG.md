@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.0a4](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.8.0a4) (2026-12-15)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.8.0a3...0.8.0a4)
+
+**Merged pull requests:**
+
+- refactor: call numtag and chronologia directly [\#92](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/92) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.0a3](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.8.0a3) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.8.0a2...0.8.0a3)
@@ -193,6 +201,155 @@
 **Merged pull requests:**
 
 - docs: rewrite README in Simplified Technical English [\#34](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/34) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.2.5](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.2.5) (2026-05-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.2.5a1...0.2.5)
+
+## [0.2.5a1](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.2.5a1) (2026-05-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.2.4a3...0.2.5a1)
+
+**Merged pull requests:**
+
+- fix\(parsers\): real HTML fixtures + repair Priberam/Galician/Catalan + live monitor [\#31](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/31) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.2.4a3](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.2.4a3) (2026-05-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.2.4a2...0.2.4a3)
+
+**Merged pull requests:**
+
+- Release 0.2.4a3 [\#30](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/30) ([github-actions[bot]](https://github.com/apps/github-actions))
+- test: add ovoscope end-to-end tests [\#29](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/29) ([JarbasAl](https://github.com/JarbasAl))
+- Fix Dictionary.com word of the day parser [\#28](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/28) ([goldyfruit](https://github.com/goldyfruit))
+
+## [0.2.4a2](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.2.4a2) (2026-04-04)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.2.4a1...0.2.4a2)
+
+**Merged pull requests:**
+
+- Release 0.2.4a2 [\#26](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/26) ([github-actions[bot]](https://github.com/apps/github-actions))
+- ci: modernize GitHub workflows [\#25](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/25) ([JarbasAl](https://github.com/JarbasAl))
+- fix\(i18n\): normalize locale folders to canonical BCP-47 [\#24](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/24) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.2.4a1](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.2.4a1) (2026-03-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.2.3a1...0.2.4a1)
+
+**Merged pull requests:**
+
+- Release 0.2.4a1 [\#23](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/23) ([github-actions[bot]](https://github.com/apps/github-actions))
+- fix: rename bare lang code locale directories [\#18](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/18) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
+
+## [0.2.3a1](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.2.3a1) (2026-03-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.2.2a1...0.2.3a1)
+
+**Merged pull requests:**
+
+- Release 0.2.3a1 [\#22](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/22) ([github-actions[bot]](https://github.com/apps/github-actions))
+- fix: rename bare lang code locale directories [\#21](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/21) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
+
+## [0.2.2a1](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.2.2a1) (2026-03-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.2.1a1...0.2.2a1)
+
+**Merged pull requests:**
+
+- Release 0.2.2a1 [\#20](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/20) ([github-actions[bot]](https://github.com/apps/github-actions))
+- fix: rename bare lang code locale directories [\#19](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/19) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
+- Add French runtime word-of-the-day support [\#17](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/17) ([goldyfruit](https://github.com/goldyfruit))
+- Add French word-of-the-day locale [\#16](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/16) ([goldyfruit](https://github.com/goldyfruit))
+
+## [0.2.1a1](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.2.1a1) (2026-01-19)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.2.0...0.2.1a1)
+
+**Merged pull requests:**
+
+- gl-es/translate [\#15](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/15) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
+- es-es/translate [\#14](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/14) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
+
+## [0.2.0](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.2.0) (2025-06-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.2.0a1...0.2.0)
+
+**Merged pull requests:**
+
+- Release 0.2.0a1 [\#13](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/13) ([github-actions[bot]](https://github.com/apps/github-actions))
+
+## [0.2.0a1](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.2.0a1) (2025-06-12)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.1.4a1...0.2.0a1)
+
+**Merged pull requests:**
+
+- feat: portaldaspalabras.gal [\#12](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/12) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.1.4a1](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.1.4a1) (2025-06-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.1.3...0.1.4a1)
+
+**Merged pull requests:**
+
+- Release 0.1.4a1 [\#10](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/10) ([github-actions[bot]](https://github.com/apps/github-actions))
+- gl/translate [\#9](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/9) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
+
+## [0.1.3](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.1.3) (2025-03-20)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.1.3a1...0.1.3)
+
+**Merged pull requests:**
+
+- Release 0.1.3a1 [\#8](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/8) ([github-actions[bot]](https://github.com/apps/github-actions))
+
+## [0.1.3a1](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.1.3a1) (2025-03-20)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.1.1a2...0.1.3a1)
+
+**Merged pull requests:**
+
+- fix automations [\#7](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/7) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.1.1a2](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.1.1a2) (2024-12-04)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.1.1a1...0.1.1a2)
+
+**Merged pull requests:**
+
+- da-dk/translate [\#6](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/6) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
+
+## [0.1.1a1](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.1.1a1) (2024-12-04)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.1.0...0.1.1a1)
+
+**Merged pull requests:**
+
+- de-de/translate [\#5](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/5) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
+- Add Catalan strings [\#4](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/4) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
+- Add Catalan translation [\#3](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/3) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
+
+## [0.1.0](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.1.0) (2024-11-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.1.0a1...0.1.0)
+
+## [0.1.0a1](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.1.0a1) (2024-11-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.0.1a2...0.1.0a1)
+
+**Merged pull requests:**
+
+- feat: catalan word of the day [\#2](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/2) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.0.1a2](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.0.1a2) (2024-11-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/e44b8d81fc2683056b092f8eec3f0e501e13ac9c...0.0.1a2)
+
+**Merged pull requests:**
+
+- pt-pt/translate [\#1](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/1) ([gitlocalize-app[bot]](https://github.com/apps/gitlocalize-app))
 
 
 
