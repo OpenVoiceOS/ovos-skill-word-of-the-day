@@ -16,7 +16,7 @@ dependencies = [
     "bs4",
     "ovos-workshop>=9.6.0a1,<10.0.0",
     "ovos-bus-client>=2.8.0a1",
-    "ovos-date-parser",
+    "chronologia>=0.62.19a1",
 ]
 
 [project.optional-dependencies]
