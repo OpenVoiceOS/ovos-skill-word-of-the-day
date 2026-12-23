@@ -55,7 +55,7 @@ def _session(session_id, prev_word=None):
     session.lang = LANG
     session.pipeline = list(PIPELINE)
     if prev_word is not None:
-        session.set_intent_context("prev_wod_word", prev_word, scope="shared", turns_remaining=3)
+        session.set_intent_context("prev_wod_word", prev_word, owner_id=SKILL_ID, turns_remaining=3)
     return session
 
 

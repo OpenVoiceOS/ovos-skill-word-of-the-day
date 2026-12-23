@@ -17,20 +17,22 @@ SPEC = importlib.util.spec_from_file_location("word_of_the_day_skill_history", M
 skill = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(skill)
 
+SKILL_ID = "ovos-skill-word-of-the-day.openvoiceos"
+
 
 class FakeSession:
     """Minimal stand-in for ``ovos_bus_client.session.Session``, enough to
-    exercise ``set_intent_context``'s OVOS-CONTEXT-1 shared-scope shape
+    exercise ``set_intent_context``'s OVOS-CONTEXT-1 private shape
     without booting a real bus/session registry."""
 
     def __init__(self, intent_context=None):
         self.intent_context = intent_context or {}
 
-    def set_intent_context(self, key, value=None, *, scope="private", turns_remaining=None):
+    def set_intent_context(self, key, value=None, *, owner_id, turns_remaining=None):
         entry = {"value": value}
         if turns_remaining is not None:
             entry["turns_remaining"] = turns_remaining
-        self.intent_context[key] = entry
+        self.intent_context[f"{owner_id}:{key}"] = entry
 
 
 def make_skill_instance(lang="en-US", settings=None):
@@ -38,6 +40,7 @@ def make_skill_instance(lang="en-US", settings=None):
         lang=lang,
         settings=settings if settings is not None else {},
         dialogs=[],
+        skill_id=SKILL_ID,
         alphanumeric_skill_id="ovos_skill_word_of_the_day_openvoiceos",
     )
     instance.speak_dialog = (
@@ -95,7 +98,7 @@ def test_past_word_intent_answers_from_history(monkeypatch):
         instance.handle_past_word_intent(message)
 
     assert instance.dialogs == [("word_of_day", {"word": "petrichor"})]
-    assert session.intent_context["prev_wod_word"]["value"] == "petrichor"
+    assert session.intent_context[f"{SKILL_ID}:prev_wod_word"]["value"] == "petrichor"
 
 
 def test_past_word_intent_speaks_history_dialog_when_nothing_recorded():
@@ -140,7 +143,7 @@ def test_spell_wod_intent_spells_out_the_context_word():
     instance = make_skill_instance()
     instance.handle_spell_wod_intent = skill.WordOfTheDaySkill.handle_spell_wod_intent.__get__(instance)
 
-    session = FakeSession(intent_context={"prev_wod_word": {"value": "book"}})
+    session = FakeSession(intent_context={f"{SKILL_ID}:prev_wod_word": {"value": "book"}})
     message = DummyMessage({"utterance": "spell that"})
     with patch.object(skill, "SessionManager") as mock_sm:
         mock_sm.get.return_value = session
