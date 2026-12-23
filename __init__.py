@@ -11,9 +11,9 @@ from ovos_workshop.skills.auto_translatable import OVOSSkill
 from ovos_utils.log import LOG
 from ovos_utils.time import now_local
 
-# OVOS-CONTEXT-1 shared-scope key holding the last word of the day spoken
-# (today's word or a recalled past word), so a follow-up "spell that" can
-# spell it out without repeating it.
+# OVOS-CONTEXT-1 private key (§3, stored as `<skill_id>:prev_wod_word`) holding
+# the last word of the day spoken (today's word or a recalled past word), so a
+# follow-up "spell that" can spell it out without repeating it.
 PREV_WOD_WORD_CONTEXT = "prev_wod_word"
 
 
@@ -295,7 +295,7 @@ class WordOfTheDaySkill(OVOSSkill):
         self.gui.show_text(definition, wod)
         self.speak(definition)
         SessionManager.get(message).set_intent_context(
-            PREV_WOD_WORD_CONTEXT, wod, scope="shared", turns_remaining=3)
+            PREV_WOD_WORD_CONTEXT, wod, owner_id=self.skill_id, turns_remaining=3)
 
     @intent_handler("past_word.intent")
     def handle_past_word_intent(self, message):
@@ -321,10 +321,9 @@ class WordOfTheDaySkill(OVOSSkill):
 
         self.speak_dialog("word_of_day", {"word": word})
         SessionManager.get(message).set_intent_context(
-            PREV_WOD_WORD_CONTEXT, word, scope="shared", turns_remaining=3)
+            PREV_WOD_WORD_CONTEXT, word, owner_id=self.skill_id, turns_remaining=3)
 
-    @intent_handler("spell_wod.intent",
-                     requires_context=[{"key": PREV_WOD_WORD_CONTEXT, "scope": "shared"}])
+    @intent_handler("spell_wod.intent", requires_context=[PREV_WOD_WORD_CONTEXT])
     def handle_spell_wod_intent(self, message):
         """Spell out the word from the active "prev_wod_word" conversation
         context. Gated on OVOS-CONTEXT-1 ``requires_context`` rather than a
@@ -333,7 +332,7 @@ class WordOfTheDaySkill(OVOSSkill):
         the context.
         """
         session = SessionManager.get(message)
-        entry = (session.intent_context or {}).get(PREV_WOD_WORD_CONTEXT)
+        entry = (session.intent_context or {}).get(f"{self.skill_id}:{PREV_WOD_WORD_CONTEXT}")
         if not isinstance(entry, dict) or not entry.get("value"):
             self.speak_dialog("no_word_history")
             return

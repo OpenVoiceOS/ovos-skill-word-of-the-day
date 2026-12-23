@@ -5,7 +5,7 @@ mechanism as the sibling ``test_wod_e2e.py``/``test_golden_utterances.py``
 suites, plus a real MiniCroft so intent routing and context gating are
 exercised for real, not mocked.
 
-The positive "spell that" case seeds the OVOS-CONTEXT-1 shared-scope
+The positive "spell that" case seeds the OVOS-CONTEXT-1 private
 "prev_wod_word" context directly onto the session object before sending the
 single utterance, instead of chaining two separate
 ``recognizer_loop:utterance`` messages: this installed ``ovos-bus-client``
@@ -83,9 +83,9 @@ def test_spell_follow_up_speaks_the_remembered_word(minicroft):
     session = Session("history-e2e-spell")
     session.lang = LANG
     session.pipeline = list(PIPELINE)
-    # seed the OVOS-CONTEXT-1 shared-scope context as if a prior "word of
+    # seed the OVOS-CONTEXT-1 private context as if a prior "word of
     # the day" turn already ran `session.set_intent_context("prev_wod_word", ...)`
-    session.set_intent_context("prev_wod_word", "testword", scope="shared", turns_remaining=3)
+    session.set_intent_context("prev_wod_word", "testword", owner_id=SKILL_ID, turns_remaining=3)
 
     followup = _send(minicroft, "spell that", session)
 

@@ -140,7 +140,7 @@ def engine_for():
 def _routed(engine, row):
     session = Session(lang=row["lang"])
     if row.get("requires_context"):
-        session.set_intent_context("prev_wod_word", "testword", scope="shared")
+        session.set_intent_context("prev_wod_word", "testword", owner_id=SKILL_ID)
     message = Message("recognizer_loop:utterance",
                       {"utterances": [row["utterance"]], "lang": row["lang"]},
                       {"lang": row["lang"], "session": session.serialize()})

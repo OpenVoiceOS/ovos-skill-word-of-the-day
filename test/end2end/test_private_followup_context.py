@@ -50,7 +50,6 @@ def _turn(minicroft, session, text):
 
 
 @pytest.mark.timeout(90)
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-word-of-the-day#96")
 def test_the_answer_leaves_a_private_string_entry(minicroft):
     _, spoken, session = _turn(minicroft, _session("private-entry"), ASK)
     assert spoken, "setup: the skill did not answer"
@@ -60,7 +59,6 @@ def test_the_answer_leaves_a_private_string_entry(minicroft):
 
 
 @pytest.mark.timeout(90)
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="ovos-skill-word-of-the-day#96")
 def test_a_shared_entry_of_another_skill_is_not_the_state(minicroft):
     session = _session("foreign-shared-entry")
     session.set_intent_context(KEY, "carrot", scope="shared", turns_remaining=3)
