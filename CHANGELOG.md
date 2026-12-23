@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.1a1](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.8.1a1) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.8.0a5...0.8.1a1)
+
+**Merged pull requests:**
+
+- fix: keep the word that spell-that spells in a private context entry [\#97](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/97) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.0a5](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.8.0a5) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.8.0a4...0.8.0a5)
