@@ -63,6 +63,7 @@ def test_a_shared_entry_of_another_skill_is_not_the_state(minicroft):
     session = _session("foreign-shared-entry")
     session.set_intent_context(KEY, "carrot", scope="shared", turns_remaining=3)
     types, _, _ = _turn(minicroft, session, FOLLOW_UP)
+    assert "ovos.intent.unmatched" in types
     assert FOLLOW_UP_INTENT not in types
 
 
@@ -74,4 +75,5 @@ def test_the_follow_up_works_for_the_session_that_asked(minicroft):
     assert any("b. o. o. k." in line for line in spoken)
 
     types, spoken, _ = _turn(minicroft, _session("never-asked"), FOLLOW_UP)
+    assert "ovos.intent.unmatched" in types
     assert FOLLOW_UP_INTENT not in types
