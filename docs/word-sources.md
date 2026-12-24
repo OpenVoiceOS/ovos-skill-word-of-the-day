@@ -21,7 +21,7 @@ This page says where each word comes from, what the skill keeps, and what happen
 
 For French, the skill reads the main page of the French Wiktionary through its API. For English, it reads the word of the day page. For the other three sites, it reads the front page, follows the link to the word, and reads that page.
 
-The definition is in the language of the site. The skill reads the HTML of each page, so a change of a site can stop that language.
+The definition is in the language of the site. The skill reads the HTML of each page, so a change of a site can stop that language. The parser for dicionario.priberam.org does not read the pages of that site, so Portuguese requests get no word.
 
 ## When a site fails
 

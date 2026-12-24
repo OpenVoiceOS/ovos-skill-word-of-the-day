@@ -26,7 +26,7 @@ uv venv && uv pip install --python .venv/bin/python --prerelease=allow -e '.[tes
 ruff check .                                                       # lint.yml, informational
 ```
 
-`coverage.yml` runs `test/test_dictionary_wod.py`. `check-parsers.yml` runs on a schedule and opens an issue when a site fails.
+`coverage.yml` runs `test/test_dictionary_wod.py`. `check-parsers.yml` runs on a schedule. It reports success even when a parser test fails, because it pipes pytest into `tee` without `pipefail`. Read the log of the run to see the result for each site.
 
 ## Rules
 

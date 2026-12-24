@@ -34,7 +34,7 @@ The `.intent` files in `locale/<lang>/intents/` hold all the sentences.
 
 `past_word` reads the date from your sentence in the language of the request. When the sentence names no date, the skill answers for yesterday. When the intent matcher fills the `{date}` slot and the skill cannot read that date, it answers that it has no word. The `ovos-m2v-pipeline` matcher does not fill the slot. With it, a date that the skill cannot read gets the answer for yesterday.
 
-A date without a year means the next such date. On December 14, "december 3rd" is a day in the next year, so the skill has no word for it. Say the year too. A weekday name alone, such as "Monday", also means the next such day. Say "last Monday". [chronologia issue #1888](https://github.com/TigreGotico/chronologia/issues/1888) tracks this limit.
+A date without a year means the next such date. On December 14, "december 3rd" is a day in the next year, so the skill has no word for it. Say the year too. A weekday name alone, such as "Monday", means today when today is that day, and the next such day otherwise. Say "last Monday". [chronologia issue #1888](https://github.com/TigreGotico/chronologia/issues/1888) tracks this limit.
 
 ## Follow-up: spell the word
 
@@ -46,7 +46,7 @@ With the `ovos-m2v-pipeline` intent matcher, many wordings of the spell request 
 
 ## Languages
 
-The skill loads its sentences for the `lang` and the `secondary_langs` of `mycroft.conf`. A language with a site gets a word. A language with sentences and no site gets the "I don't know" answer in that language.
+The skill loads its sentences for the `lang` and the `secondary_langs` of `mycroft.conf`. A language with a site gets a word, except Portuguese. A language with sentences and no site gets the "I don't know" answer in that language.
 
 | Language | You say | Word site |
 | :--- | :--- | :--- |
@@ -72,7 +72,7 @@ The skill loads its sentences for the `lang` and the `secondary_langs` of `mycro
 | ru-RU | "какое слово дня" | none |
 | sv-SE | "vad är dagens ord" | none |
 
-The site depends only on the language part of the tag, so `en-GB` uses the same site as `en-US`. Portuguese is the exception: `pt-BR` gets the Brazilian form of the word, and every other `pt` tag gets the European form.
+The site depends only on the language part of the tag, so `en-GB` uses the same site as `en-US`. Portuguese is the exception: `pt-BR` gets the Brazilian form of the word, and every other `pt` tag gets the European form. The Priberam parser does not read the pages of the site, so a `pt` request gets the "I don't know" answer.
 
 A machine wrote some of the sentences:
 
