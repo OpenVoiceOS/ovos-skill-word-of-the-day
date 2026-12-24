@@ -10,7 +10,7 @@ OpenVoiceOS skill that speaks the word of the day from a dictionary site, repeat
 | `locale/<lang>/` | `intents/*.intent`, `.dialog` files and `skill.json` |
 | `test/unit/` | date, history and parser tests, with saved pages in `fixtures/` |
 | `test/test_dictionary_wod.py` | the Dictionary.com parser and the handler |
-| `test/end2end/` | routing tests on ovoscope, with golden and negative sentences for each language |
+| `test/end2end/` | routing tests on ovoscope, with golden sentences for each language and negative sentences for most of them |
 | `test/live/` | the parsers against the real sites |
 | `docs/` | user pages, index in `docs/index.md`, and the script that checks them |
 
@@ -35,5 +35,5 @@ ruff check .                                                       # lint.yml, i
 - `_KNOWN_MISSES` in `test_golden_utterances.py` lists the sentences of issue #89. A listed row that routes correctly fails the test, so remove it from the list.
 - `spell_wod` requires the private context `prev_wod_word` (`test_private_followup_context.py`).
 - `test_spell_wod_parity.py` holds its own list of the en-US spell phrasings. No test compares it with `spell_wod.intent`.
-- `skill-check.yml` fails when `en-US` resources are missing.
+- `skill-check.yml` fails when the `locale/en-US/` directory is missing. It does not fail for one missing file in it.
 - After a change of a page, a locale file or the skill, run `python3 docs/check_examples.py`. It compares the tables of the pages with the source.

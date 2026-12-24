@@ -32,7 +32,9 @@ The `.intent` files in `locale/<lang>/intents/` hold all the sentences.
 
 ## The date of a past word
 
-`past_word` reads the date from your sentence in the language of the request. When the sentence names no date, the skill answers for yesterday. When a sentence with a `{date}` gives a date that the skill cannot read, it answers that it has no word.
+`past_word` reads the date from your sentence in the language of the request. When the sentence names no date, the skill answers for yesterday. When the intent matcher fills the `{date}` slot and the skill cannot read that date, it answers that it has no word. The `ovos-m2v-pipeline` matcher does not fill the slot. With it, a date that the skill cannot read gets the answer for yesterday.
+
+A date without a year means the next such date. On December 14, "december 3rd" is a day in the next year, so the skill has no word for it. Say the year too. A weekday name alone, such as "Monday", also means the next such day. Say "last Monday". [chronologia issue #1888](https://github.com/TigreGotico/chronologia/issues/1888) tracks this limit.
 
 ## Follow-up: spell the word
 
@@ -72,7 +74,13 @@ The skill loads its sentences for the `lang` and the `secondary_langs` of `mycro
 
 The site depends only on the language part of the tag, so `en-GB` uses the same site as `en-US`. Portuguese is the exception: `pt-BR` gets the Brazilian form of the word, and every other `pt` tag gets the European form.
 
-Some sentences are machine translations: all of es-CO, fa-IR, pl-PL and ru-RU, and the `past_word` and `spell_wod` sentences of ca-ES, da-DK, de-DE, es-ES, fr-FR, gl-ES and pt-PT. A native speaker can correct them through OVOS Localize.
+A machine wrote some of the sentences:
+
+- all the sentences of pt-BR, it-IT, nl-NL, eu-ES, fa-IR, pl-PL, ru-RU and sv-SE
+- the `past_word` and `spell_wod` sentences of pt-PT, fr-FR, de-DE, da-DK, ca-ES, es-ES and gl-ES
+- most `spell_wod` sentences of kab
+
+The es-CO sentences are a copy of es-ES. A native speaker can correct the sentences through OVOS Localize.
 
 ---
 [Home](index.md) · [Next →](word-sources.md)
