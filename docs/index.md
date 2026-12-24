@@ -7,7 +7,7 @@ verify: python3 docs/check_examples.py
 see: ../README.md
 -->
 
-The skill gives the word of the day from 5 dictionary sites, repeats past words and spells them. The parser for the Portuguese site, Priberam, does not read the pages of that site.
+The skill gives the word of the day from 5 dictionary sites, repeats past words and spells them. The parser for the Portuguese site, Priberam, does not read the pages of that site ([issue #99](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/issues/99)).
 
 The [README](../README.md) has the install command and the first sentences to say.
 

@@ -19,7 +19,7 @@ The word comes from a dictionary site for the language of your request:
 | English | [Dictionary.com](https://www.dictionary.com/e/word-of-the-day) |
 | Galician | [Portal das Palabras](https://portaldaspalabras.gal/) |
 
-The Priberam parser does not read the pages of the site, so a Portuguese request gets the answer "I don't know the word of the day" in Portuguese.
+The Priberam parser does not read the pages of the site, so a Portuguese request gets the answer "I don't know the word of the day" in Portuguese ([issue #99](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/issues/99)).
 
 The skill has sentences in more languages than these. In those languages it answers that it does not know the word of the day. To add a language, open an issue or a pull request with a site that publishes a word of the day.
 
@@ -46,7 +46,7 @@ Run the command in the environment that runs OpenVoiceOS, then restart OpenVoice
 
 A date without a year, such as "december 3rd", means the next such date. A weekday name alone, such as "Monday", means today or the next such day. So the skill does not find the word of the past day that you mean ([chronologia issue #1888](https://github.com/TigreGotico/chronologia/issues/1888)). "yesterday" and "last Monday" work.
 
-Other languages work the same way: "diz-me a palavra do dia" (pt-PT), "quel est le mot du jour" (fr-FR), "quin és el mot del dia" (ca-ES). [Voice commands](docs/voice-commands.md) has a sentence for each language.
+You can ask in other languages too: "diz-me a palavra do dia" (pt-PT), "quel est le mot du jour" (fr-FR), "quin és el mot del dia" (ca-ES). [Voice commands](docs/voice-commands.md) has a sentence for each language.
 
 ## Settings
 

@@ -72,7 +72,7 @@ The skill loads its sentences for the `lang` and the `secondary_langs` of `mycro
 | ru-RU | "какое слово дня" | none |
 | sv-SE | "vad är dagens ord" | none |
 
-The site depends only on the language part of the tag, so `en-GB` uses the same site as `en-US`. Portuguese is the exception: `pt-BR` gets the Brazilian form of the word, and every other `pt` tag gets the European form. The Priberam parser does not read the pages of the site, so a `pt` request gets the "I don't know" answer.
+The site depends only on the language part of the tag, so `en-GB` uses the same site as `en-US`. Portuguese is the exception: the parser looks for the Brazilian form of the word for `pt-BR`, and for the European form for every other `pt` tag. The Priberam parser does not read the pages of the site, so a `pt` request gets the "I don't know" answer ([issue #99](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/issues/99)).
 
 A machine wrote some of the sentences:
 
