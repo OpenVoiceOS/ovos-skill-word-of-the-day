@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.1a2](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.8.1a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.8.1a1...0.8.1a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#100](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/pull/100) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.8.1a1](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/tree/0.8.1a1) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-word-of-the-day/compare/0.8.0a5...0.8.1a1)
